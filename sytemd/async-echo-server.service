@@ -1,0 +1,13 @@
+[Unit]
+Description=Async TCP/UDP echo server (epoll-based)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/async_echo_server --port 5555
+Restart=on-failure
+User=nobody
+Group=nogroup
+
+[Install]
+WantedBy=multi-user.target
